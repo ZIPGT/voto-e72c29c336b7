@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it"><head><meta name="robots" content="noindex,nofollow,noimageindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLEION · vota le idee</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:22px/1.4 -apple-system,Segoe UI,sans-serif;color:#111;background:#fff}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:2px solid #111;background:#fff;color:#111;border-radius:10px;padding:12px 22px;min-height:58px}
+button.on{background:#E30613;border-color:#E30613;color:#fff}
+.rosso{background:#E30613;border-color:#E30613;color:#fff;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:34px;margin:10px 0 20px}h2{font-size:32px;margin:20px 0 6px}
+header{position:sticky;top:0;background:#fff;border-bottom:4px solid #E30613;z-index:2;padding:10px 20px}
+.riga{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.spazio{flex:1}
+#elenco{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#elenco button{font-size:20px;min-width:64px;min-height:48px;padding:6px 10px}
+#elenco button.fatto{background:#111;color:#fff}
+#elenco button.qui{background:#E30613;border-color:#E30613;color:#fff}
+video{width:100%;background:#000;display:block;margin-top:10px;max-height:70vh}
+#scene{display:flex;gap:3px;margin-top:6px}
+#scene button{min-width:0;padding:0;font-size:20px;border-radius:4px;min-height:50px;border-width:1px;overflow:hidden}
+.voto{background:#f5f5f5;border-radius:14px;padding:18px;margin:18px 0}
+#stelle button{font-size:52px;line-height:1;border:0;background:none;padding:0 6px;color:#E30613}
+#etichette button{font-size:26px;min-width:150px}
+textarea,input{width:100%;border:2px solid #888;border-radius:10px;padding:12px}
+textarea{min-height:110px}
+#galleria{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+#galleria img{width:100%;border:1px solid #ccc}
+#avviso{background:#fff0a8;padding:12px 20px;font-weight:700}
+#nomi{display:grid;gap:16px;max-width:560px}
+#nomi button{font-size:28px;min-height:78px}
+[hidden]{display:none!important}
+@media(max-width:600px){#galleria{grid-template-columns:1fr}}
+</style></head><body>
+<div id="avviso" hidden>Questo browser non salva i voti: esportali prima di chiudere la pagina.</div>
+
+<main id="inizio">
+  <h1>Spot PLEION 15″ · vota le idee</h1>
+  <p>Chi sei?</p>
+  <div id="nomi"></div>
+  <form id="altro" hidden><p><label for="nome">Scrivi il tuo nome</label><input id="nome" autocomplete="off" required></p><button class="rosso">Inizia</button></form>
+</main>
+
+<div id="app" hidden>
+<header>
+  <div class="riga"><strong id="chi"></strong><button id="cambia">Cambia nome</button><span id="conta"></span><span class="spazio"></span>
+  <button class="rosso" id="esporta">Esporta le mie valutazioni</button></div>
+</header>
+<main>
+  <div id="elenco"></div>
+  <h2 id="titolo"></h2><p id="logline"></p>
+  <video id="video" controls preload="metadata" playsinline></video>
+  <div id="scene"></div>
+  <p class="riga" id="versioni"></p>
+  <div class="voto">
+    <div class="riga" id="stelle"></div>
+    <p class="riga" id="etichette"></p>
+    <label for="commento">Commento (breve)</label>
+    <textarea id="commento" maxlength="600"></textarea>
+  </div>
+  <div class="riga"><button id="prima">← Precedente</button><span class="spazio"></span><button class="rosso" id="dopo">Successiva →</button></div>
+  <div id="galleria"></div>
+</main>
+</div>
+
+<script>
+const IDEE=[{"id": "i1", "titolo": "1. Operetta lirica", "logline": "Direttore e personale cantano il conto", "video": "media/i1/video.mp4", "poster": "media/i1/poster.jpg", "immagini": ["media/i1/01.jpg", "media/i1/02.jpg", "media/i1/03.jpg", "media/i1/04.jpg", "media/i1/05.jpg", "media/i1/06.jpg", "media/i1/07.jpg", "media/i1/08.jpg", "media/i1/09.jpg"], "scene": [[1, 0.0, 1.2], [2, 1.2, 3.0], [3, 3.0, 4.2], [4, 4.2, 5.4], [5, 5.4, 6.6], [6, 6.6, 7.8], [7, 7.8, 9.0], [8, 9.0, 10.8], [9, 10.8, 12.0], [0, 12.0, 15.0]]}, {"id": "i3", "titolo": "3. Dicono che arriva", "logline": "Il passaparola dell'ispezione", "video": "media/i3/video.mp4", "poster": "media/i3/poster.jpg", "immagini": ["media/i3/01.jpg", "media/i3/02.jpg", "media/i3/03.jpg", "media/i3/04.jpg", "media/i3/05.jpg", "media/i3/06.jpg", "media/i3/07.jpg", "media/i3/08.jpg", "media/i3/09.jpg"], "scene": [[1, 0, 1.5], [2, 1.5, 3], [3, 3, 4.5], [4, 4.5, 6], [5, 6, 8], [6, 8, 9.5], [7, 9.5, 10.5], [8, 10.5, 12], [0, 12, 15.0]]}, {"id": "i5", "titolo": "5. Un'Italia di soli", "logline": "Mappa che si riempie di soli", "video": "media/i5/video.mp4", "poster": "media/i5/poster.jpg", "immagini": ["media/i5/01.jpg", "media/i5/02.jpg", "media/i5/03.jpg", "media/i5/04.jpg", "media/i5/05.jpg", "media/i5/06.jpg", "media/i5/07.jpg", "media/i5/08.jpg"], "scene": [[1, 0.0, 1.5], [2, 1.5, 3.0], [3, 3.0, 4.5], [4, 4.5, 6.0], [5, 6.0, 8.0], [6, 8.0, 9.5], [7, 9.5, 10.5], [8, 10.5, 12.0], [9, 12.0, 15.0]]}, {"id": "i6", "titolo": "6. Sul divano", "logline": "La coppia guarda il programma TV", "video": "media/i6/video.mp4", "poster": "media/i6/poster.jpg", "immagini": ["media/i6/01.jpg", "media/i6/02.jpg", "media/i6/03.jpg", "media/i6/04.jpg", "media/i6/05.jpg", "media/i6/06.jpg", "media/i6/07.jpg", "media/i6/08.jpg", "media/i6/09.jpg"], "scene": [[1, 0, 1.5], [2, 1.5, 3], [3, 3, 5], [4, 5, 6.5], [5, 6.5, 8], [6, 8, 9.5], [7, 9.5, 10.5], [8, 10.5, 12], [0, 12, 15.0]]}, {"id": "i8", "titolo": "8. 150 milioni di chilometri", "logline": "Zoom out dalla doccia al sole", "video": "media/i8/video.mp4", "poster": "media/i8/poster.jpg", "immagini": ["media/i8/01.jpg", "media/i8/02.jpg", "media/i8/03.jpg", "media/i8/04.jpg", "media/i8/05.jpg", "media/i8/06.jpg", "media/i8/07.jpg", "media/i8/08.jpg"], "scene": [[1, 0.0, 1.4], [2, 1.4, 3.0], [3, 3.0, 5.0], [4, 5.0, 7.6], [5, 7.6, 8.8], [6, 8.8, 10.0], [7, 10.0, 11.0], [8, 11.0, 12.0], [0, 12.0, 15.0]]}, {"id": "i9", "titolo": "9. Mille specchi", "logline": "Specchi che rimandano il sole", "video": "media/i9/video.mp4", "poster": "media/i9/poster.jpg", "immagini": ["media/i9/01.jpg", "media/i9/02.jpg", "media/i9/03.jpg", "media/i9/04.jpg", "media/i9/05.jpg", "media/i9/06.jpg", "media/i9/07.jpg", "media/i9/08.jpg", "media/i9/09.jpg", "media/i9/10.jpg"], "scene": [[1, 0.0, 1.68], [2, 1.68, 3.12], [3, 3.12, 4.32], [4, 4.32, 5.04], [5, 5.04, 7.68], [6, 7.68, 8.64], [7, 8.64, 9.6], [8, 9.6, 10.56], [9, 10.56, 12.0], [0, 12.0, 15.0]]}, {"id": "i10", "titolo": "10. Bruno sotto la doccia", "logline": "Sagoma dietro il vetro, «Dieci!» · «Più il Plus»", "video": "media/i10/video.mp4", "poster": "media/i10/poster.jpg", "immagini": ["media/i10/01.jpg", "media/i10/02.jpg", "media/i10/03.jpg", "media/i10/04.jpg", "media/i10/05.jpg", "media/i10/06.jpg", "media/i10/07.jpg"], "scene": [[1, 0, 2.5], [2, 2.5, 5], [3, 5, 6.5], [4, 6.5, 8], [5, 8, 9.6], [6, 9.6, 11.2], [7, 11.2, 12], [0, 12, 15.0]]}, {"id": "i11", "titolo": "11. Il segreto dell'albergatore", "logline": "Il segreto è sul tetto", "video": "media/i11/video.mp4", "poster": "media/i11/poster.jpg", "immagini": ["media/i11/01.jpg", "media/i11/02.jpg", "media/i11/03.jpg", "media/i11/04.jpg", "media/i11/05.jpg", "media/i11/06.jpg", "media/i11/07.jpg"], "scene": [[1, 0, 1.6], [2, 1.6, 3], [3, 3, 4.8], [4, 4.8, 6.6], [5, 6.6, 8.2], [6, 8.2, 10.4], [7, 10.4, 12], [0, 12, 15.0]]}, {"id": "i12", "titolo": "12. La quinta stella", "logline": "Il sole è la quinta stella", "video": "media/i12/video.mp4", "poster": "media/i12/poster.jpg", "immagini": ["media/i12/01.jpg", "media/i12/02.jpg", "media/i12/03.jpg", "media/i12/04.jpg", "media/i12/05.jpg", "media/i12/06.jpg", "media/i12/07.jpg"], "scene": [[1, 0, 1.8], [2, 1.8, 3.4], [3, 3.4, 5], [4, 5, 6.8], [5, 6.8, 8.4], [6, 8.4, 10.4], [7, 10.4, 12], [0, 12, 15.0]]}, {"id": "i13", "titolo": "13. Il gelo", "logline": "Statue di ghiaccio che si sciolgono", "video": "media/i13/video.mp4", "poster": "media/i13/poster.jpg", "immagini": ["media/i13/01.jpg", "media/i13/02.jpg", "media/i13/03.jpg", "media/i13/04.jpg", "media/i13/05.jpg", "media/i13/06.jpg", "media/i13/07.jpg"], "scene": [[1, 0, 1.6], [2, 1.6, 3], [3, 3, 4.6], [4, 4.6, 6.4], [5, 6.4, 8.4], [6, 8.4, 10.4], [7, 10.4, 12], [0, 12, 15.0]]}, {"id": "i14", "titolo": "14. Il dipendente del mese", "logline": "Il sole in cornice, dodici volte", "video": "media/i14/video.mp4", "poster": "media/i14/poster.jpg", "immagini": ["media/i14/01.jpg", "media/i14/02.jpg", "media/i14/03.jpg", "media/i14/04.jpg", "media/i14/05.jpg", "media/i14/06.jpg", "media/i14/07.jpg"], "scene": [[1, 0, 1.6], [2, 1.6, 3], [3, 3, 4.6], [4, 4.6, 6.2], [5, 6.2, 8.2], [6, 8.2, 10.4], [7, 10.4, 12], [0, 12, 15.0]]}, {"id": "i15", "titolo": "15. Cinque stelle", "logline": "Recensioni inventate (da dichiarare messe in scena)", "video": "media/i15/video.mp4", "poster": "media/i15/poster.jpg", "immagini": ["media/i15/01.jpg", "media/i15/02.jpg", "media/i15/03.jpg", "media/i15/04.jpg", "media/i15/05.jpg", "media/i15/06.jpg", "media/i15/07.jpg"], "scene": [[1, 0, 1.6], [2, 1.6, 3], [3, 3, 4.4], [4, 4.4, 6.4], [5, 6.4, 8.4], [6, 8.4, 10.4], [7, 10.4, 12], [0, 12, 15.0]]}, {"id": "i16", "titolo": "16. Il saluto", "logline": "Il saluto del CEO con ospiti in accappatoio", "video": "media/i16/video.mp4", "poster": "media/i16/poster.jpg", "immagini": ["media/i16/01.jpg", "media/i16/02.jpg", "media/i16/03.jpg", "media/i16/04.jpg", "media/i16/05.jpg", "media/i16/06.jpg", "media/i16/07.jpg"], "scene": [[1, 0, 1.8], [2, 1.8, 3.8], [3, 3.8, 5.4], [4, 5.4, 7.4], [5, 7.4, 9.2], [6, 9.2, 10.8], [7, 10.8, 12], [0, 12, 15.0]]}, {"id": "i17", "titolo": "17. Tutti lo vogliono per…", "logline": "«C'è chi lo sceglie per la vista… tutti lo vogliono per l'acqua calda»", "video": "media/i17/video.mp4", "poster": "media/i17/poster.jpg", "immagini": ["media/i17/01.jpg", "media/i17/02.jpg", "media/i17/03.jpg", "media/i17/04.jpg", "media/i17/05.jpg", "media/i17/06.jpg", "media/i17/07.jpg"], "scene": [[1, 0, 2], [2, 2, 4], [3, 4, 5.5], [4, 5.5, 7], [5, 7, 8.5], [6, 8.5, 10], [7, 10, 12], [0, 12, 15.0]]}, {"id": "i18", "titolo": "18. Tutti, perché fa risparmiare", "logline": "Ambiente, minuti sotto la doccia, risparmio", "video": "media/i18/video.mp4", "poster": "media/i18/poster.jpg", "immagini": ["media/i18/01.jpg", "media/i18/02.jpg", "media/i18/03.jpg", "media/i18/04.jpg", "media/i18/05.jpg", "media/i18/06.jpg", "media/i18/07.jpg"], "scene": [[1, 0, 2.4], [2, 2.4, 4.1], [3, 4.1, 5.6], [4, 5.6, 7], [5, 7, 8.8], [6, 8.8, 10], [7, 10, 12], [0, 12, 15.0]]}, {"id": "i19", "titolo": "19. Il conto", "logline": "«Il conto lo paga lei. Docce senza fretta, leggera la bolletta.»", "video": "media/i19/video.mp4", "poster": "media/i19/poster.jpg", "immagini": ["media/i19/01.jpg", "media/i19/02.jpg", "media/i19/03.jpg", "media/i19/04.jpg", "media/i19/05.jpg", "media/i19/06.jpg", "media/i19/07.jpg"], "scene": [[1, 0, 1.5], [2, 1.5, 3.5], [3, 3.5, 4.7], [4, 4.7, 6.5], [5, 6.5, 8], [6, 8, 10.3], [7, 10.3, 12], [0, 12, 15.0]]}, {"id": "i20", "titolo": "20. Il cartello", "logline": "Bruno legge «Docce veloci, che l'energia costa»: il cartello si gira, «In questo hotel l'acqua calda è offerta da PLEION»", "video": "media/i20/video.mp4", "poster": "media/i20/poster.jpg", "immagini": ["media/i20/01.jpg", "media/i20/02.jpg", "media/i20/03.jpg", "media/i20/04.jpg", "media/i20/05.jpg", "media/i20/06.jpg", "media/i20/07.jpg", "media/i20/08.jpg"], "scene": [[1, 0, 1.5], [2, 1.5, 3.2], [3, 3.2, 4.6], [4, 4.6, 6], [5, 6, 7.5], [6, 7.5, 10], [7, 10, 12], [0, 12, 15.0]]}, {"id": "i25", "titolo": "25. Il rumore della bolletta", "logline": "Il costo è un ronzio, il beneficio è 1 s di silenzio vero; l'ospite canticchia le tre note", "video": "media/i25/video.mp4", "poster": "media/i25/poster.jpg", "immagini": ["media/i25/01.jpg", "media/i25/02.jpg", "media/i25/03.jpg", "media/i25/04.jpg", "media/i25/05.jpg", "media/i25/06.jpg"], "scene": [[1, 0, 2.5], [2, 2.5, 4.5], [3, 4.5, 6], [4, 6, 8], [5, 8, 10.5], [6, 10.5, 12], [0, 12, 15.0]]}, {"id": "i29", "titolo": "29. Abbiamo scoperto l'acqua calda", "logline": "Il modo di dire preso alla lettera, in fila con le grandi scoperte, fino alla cameriera che apre la doccia", "video": "media/i29/video.mp4", "poster": "media/i29/poster.jpg", "immagini": ["media/i29/01.jpg", "media/i29/02.jpg", "media/i29/03.jpg", "media/i29/04.jpg", "media/i29/05.jpg", "media/i29/06.jpg", "media/i29/07.jpg"], "scene": [[1, 0, 2], [2, 2, 3.5], [3, 3.5, 5], [4, 5, 7], [5, 7, 9], [6, 9, 10.5], [7, 10.5, 12], [0, 12, 15.0]]}, {"id": "i30", "titolo": "30. Tutte le docce aperte", "logline": "Un hotel vuoto apre 400 docce e fuma da ogni finestra: «Pagava il sole.»", "video": "media/i30/video.mp4", "poster": "media/i30/poster.jpg", "immagini": ["media/i30/01.jpg", "media/i30/02.jpg", "media/i30/03.jpg", "media/i30/04.jpg", "media/i30/05.jpg", "media/i30/06.jpg"], "scene": [[1, 0, 2], [2, 2, 4], [3, 4, 6], [4, 6, 8], [5, 8, 10], [6, 10, 12], [0, 12, 15.0]]}, {"id": "i31", "titolo": "31. Lo specchio", "logline": "Le recensioni scritte col dito sullo specchio appannato, il vapore le cancella, compare «PLEION»", "video": "media/i31/video.mp4", "poster": "media/i31/poster.jpg", "immagini": ["media/i31/01.jpg", "media/i31/02.jpg", "media/i31/03.jpg", "media/i31/04.jpg", "media/i31/05.jpg", "media/i31/06.jpg"], "scene": [[1, 0, 2], [2, 2, 4], [3, 4, 6], [4, 6, 8], [5, 8, 10], [6, 10, 12], [0, 12, 15.0]]}, {"id": "i32", "titolo": "32. Solare! (stile Égoïste)", "logline": "Facciata simmetrica, persiane spalancate a ritmo, orchestra epica, tutti gridano «Solare!»", "video": "media/i32/video.mp4", "poster": "media/i32/poster.jpg", "immagini": ["media/i32/01.jpg", "media/i32/02.jpg", "media/i32/03.jpg", "media/i32/04.jpg", "media/i32/05.jpg", "media/i32/06.jpg", "media/i32/07.jpg"], "scene": [[1, 0, 1.5], [2, 1.5, 2.5], [3, 2.5, 4.5], [4, 4.5, 5.5], [5, 5.5, 7.0], [6, 7.0, 8.0], [7, 8.0, 12.0], [0, 12.0, 15.0]]}, {"id": "i33", "titolo": "33. Il sole del bambino", "logline": "Un bambino in pigiama disegna un sole col dito sullo specchio appannato; la luce passa dalle linee. «Mamma, perché in questo hotel si può stare tutto il tempo che voglio?»", "video": "media/i33/video.mp4", "poster": "media/i33/poster.jpg", "immagini": ["media/i33/01.jpg", "media/i33/02.jpg", "media/i33/03.jpg", "media/i33/04.jpg", "media/i33/05.jpg", "media/i33/06.jpg"], "scene": [[1, 0, 1.8], [2, 1.8, 3.2], [3, 3.2, 7.4], [4, 7.4, 9.6], [5, 9.6, 10.5], [6, 10.5, 12.0], [0, 12.0, 15.0]]}, {"id": "s35", "titolo": "35 · Eau Chaude Solaire", "logline": "Parodia di spot di profumo: bollitore ripreso come flacone di lusso, voce sussurrata; taglio netto e un albergatore: «Sì, ma quanto risparmio?»", "immagini": [], "scene": [], "spunto": true}, {"id": "s36", "titolo": "36 · Check-out alle 20:00", "logline": "Al tramonto il sole lascia l'hotel; rima finale sull'hotel che incassa. Battuta finale da cambiare.", "immagini": [], "scene": [], "spunto": true}, {"id": "s37", "titolo": "37 · Il contatore che si annoia", "logline": "Il contatore del gas resta fermo mentre al piano di sopra scorre una doccia.", "immagini": [], "scene": [], "spunto": true}, {"id": "s38", "titolo": "38 · Recensione a cinque soli", "logline": "Recensione dichiaratamente fittizia «dalla doccia 204»: «Calda come piace a me.»", "immagini": [], "scene": [], "spunto": true}, {"id": "sbv", "titolo": "Bollino verde (da sviluppare)", "logline": "Il timbro del bollino verde, mano senza volto, si ferma in sala caldaie e riparte dal tetto. Niente «green» generico, nessuna promessa di vincere il bollino.", "immagini": [], "scene": [], "spunto": true}, {"id": "i39", "titolo": "39. Quanto abbiamo speso", "logline": "«Secondo voi, quanto abbiamo speso per farci la doccia?» Tre albergatori preoccupati; il quarto impazzisce, balza sul tavolo e grida la risposta. Guarda le due versioni del grido e scrivi nel commento quale preferisci.", "video": "media/i39/video.mp4", "poster": "media/i39/poster.jpg", "versioni": [["Grido: «Il sole ha lavorato per me!»", "media/i39/video.mp4"], ["Grido: «NIENTE!!!!»", "media/i39/video-niente.mp4"]], "immagini": ["media/i39/01.jpg", "media/i39/02.jpg", "media/i39/03.jpg", "media/i39/04.jpg", "media/i39/05.jpg"], "scene": [[1, 0, 4.4], [2, 4.4, 6.2], [3, 6.2, 7.2], [4, 7.2, 9.8], [5, 9.8, 12], [0, 12, 15]]}];
+const NOMI=['Andrea Donini','Alessandro Scarrone','Andrea Scarrone'];
+const $=id=>document.getElementById(id);
+const chiave=n=>'pleion-rev1:'+n.trim().toLowerCase();
+let nome='',voti={},qui=0;
+function leggi(k){try{return localStorage.getItem(k)}catch(e){$('avviso').hidden=false;return null}}
+function salva(){try{localStorage.setItem(chiave(nome),JSON.stringify(voti))}catch(e){$('avviso').hidden=false}}
+function el(tag,testo,fa){const e=document.createElement(tag);if(testo)e.textContent=testo;if(fa){e.type='button';e.onclick=fa}return e}
+const vuoto=v=>!v||!(v.stelle||v.etichetta||(v.commento||'').trim());
+const numero=i=>i.id==='sbv'?'BV':i.id.slice(1);
+
+for(const n of NOMI)$('nomi').append(el('button',n,()=>entra(n)));
+$('nomi').append(el('button','Altro utente',()=>{$('altro').hidden=false;$('nome').focus()}));
+$('altro').onsubmit=e=>{e.preventDefault();const n=$('nome').value.trim();if(n)entra(n)};
+
+function entra(n){nome=n;voti={};try{voti=JSON.parse(leggi(chiave(n)))||{}}catch(e){}
+  $('inizio').hidden=true;$('app').hidden=false;$('chi').textContent=n;mostra(0)}
+$('cambia').onclick=()=>{$('video').pause();$('app').hidden=true;$('inizio').hidden=false;$('altro').hidden=true;$('nome').value=''};
+
+function stato(){const v=voti[IDEE[qui].id]||{};
+  [...$('stelle').children].forEach((b,i)=>{b.textContent=i<(v.stelle||0)?'★':'☆';b.setAttribute('aria-pressed',i+1===v.stelle)});
+  [...$('etichette').children].forEach(b=>{b.classList.toggle('on',b.textContent===v.etichetta);b.setAttribute('aria-pressed',b.textContent===v.etichetta)});
+  [...$('elenco').children].forEach((b,i)=>{b.className=i===qui?'qui':vuoto(voti[IDEE[i].id])?'':'fatto'});
+  $('conta').textContent='Stelle date: '+IDEE.filter(i=>(voti[i.id]||{}).stelle).length+' di '+IDEE.length}
+function cambiaVoto(campo,val){const v=voti[IDEE[qui].id]||(voti[IDEE[qui].id]={});v[campo]=val;salva();stato()}
+for(let n=1;n<=5;n++){const b=el('button','☆',()=>cambiaVoto('stelle',(voti[IDEE[qui].id]||{}).stelle===n?0:n));b.setAttribute('aria-label',n+' stelle su 5');$('stelle').append(b)}
+for(const t of ['Tengo','Forse','Via'])$('etichette').append(el('button',t,()=>cambiaVoto('etichetta',(voti[IDEE[qui].id]||{}).etichetta===t?'':t)));
+$('commento').oninput=e=>cambiaVoto('commento',e.target.value);
+IDEE.forEach((x,i)=>{const b=el('button',numero(x),()=>mostra(i));b.title=x.titolo;$('elenco').append(b)});
+
+function mostra(i){qui=(i+IDEE.length)%IDEE.length;const x=IDEE[qui],v=$('video');
+  $('titolo').textContent=x.titolo;$('logline').textContent=x.logline+(x.spunto?' (Solo testo: idea ancora da sviluppare.)':'');
+  v.pause();v.hidden=!x.video;if(x.video){v.poster=x.poster;v.src=x.video}else v.removeAttribute('src');
+  $('versioni').replaceChildren(...(x.versioni||[]).map(([t,s],k)=>{const b=el('button',t,()=>{v.src=s;[...$('versioni').children].forEach(c=>c.classList.toggle('on',c===b));v.play()});if(!k)b.className='on';return b}));
+  $('scene').replaceChildren(...x.scene.map(([n,da,a])=>{const b=el('button',n?String(n):'Fine',()=>{v.currentTime=da+0.02});b.style.flex=(a-da)+' 1 0';b.title='Vai alla '+(n?'scena '+n:'schermata finale');return b}));
+  $('galleria').replaceChildren(...x.immagini.map((s,k)=>{const a=el('a');a.href=s;a.target='_blank';const im=el('img');im.src=s;im.loading='lazy';im.alt='Vignetta '+(k+1);a.append(im);return a}));
+  $('commento').value=(voti[x.id]||{}).commento||'';stato();scrollTo(0,0)}
+$('prima').onclick=()=>mostra(qui-1);$('dopo').onclick=()=>mostra(qui+1);
+
+$('esporta').onclick=()=>{
+  const dati=IDEE.filter(x=>!vuoto(voti[x.id])).map(x=>({id:x.id,titolo:x.titolo,stelle:voti[x.id].stelle||0,etichetta:voti[x.id].etichetta||'',commento:(voti[x.id].commento||'').trim()}));
+  if(!dati.length)return alert('Non hai ancora votato nessuna idea.');
+  const mancano=IDEE.filter(x=>!(voti[x.id]||{}).stelle).length;
+  if(mancano&&!confirm('Senza stelle: '+mancano+' idee su '+IDEE.length+'. Vuoi esportare lo stesso?'))return;
+  const file='voti-'+(nome.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'revisore')+'.json';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'pleion-voti',versione:1,revisore:nome,data:new Date().toISOString(),voti:dati},null,1)],{type:'application/json'}));
+  a.download=file;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>alert('Scaricato il file '+file+' (di solito nella cartella Download). Mandalo a ZIPO.'),300)};
+</script>
+</body></html>
