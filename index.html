@@ -17,7 +17,7 @@ header{position:sticky;top:0;background:#fff;border-bottom:4px solid #E30613;z-i
 #elenco button{font-size:20px;min-width:64px;min-height:48px;padding:6px 10px}
 #elenco button.fatto{background:#111;color:#fff}
 #elenco button.qui{background:#E30613;border-color:#E30613;color:#fff}
-.due{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:900px){.due{grid-template-columns:1fr 1fr}}.due h3{margin:12px 0 0;font-size:22px}#phs button{min-width:0;padding:0;font-size:20px;border-radius:4px;min-height:50px;border-width:1px}#phs button.no{opacity:.35;cursor:not-allowed}#phs{display:flex;gap:3px;margin-top:6px}.shot{border:1px solid #ccc;border-radius:10px;padding:10px 14px;margin:10px 0;background:#fafafa}.shot h4{margin:0 0 4px;font-size:22px}.shot .t{font-size:17px;color:#444;margin:2px 0}.shot .f{font-size:19px;margin:3px 0}.shot .f b{color:#E30613}.shot textarea{width:100%;min-height:60px;font-size:18px}video{width:100%;background:#000;display:block;margin-top:10px;max-height:70vh}
+.due{display:block}.due h3{margin:12px 0 0;font-size:22px}#phs button{min-width:0;padding:0;font-size:20px;border-radius:4px;min-height:50px;border-width:1px}#phs button.no{opacity:.35;cursor:not-allowed}#phs{display:flex;gap:3px;margin-top:6px}.shot{border:1px solid #ccc;border-radius:10px;padding:10px 14px;margin:10px 0;background:#fafafa}.shot h4{margin:0 0 4px;font-size:22px}.shot .t{font-size:17px;color:#444;margin:2px 0}.shot .f{font-size:19px;margin:3px 0}.shot .f b{color:#E30613}.shot textarea{width:100%;min-height:60px;font-size:18px}video{width:100%;background:#000;display:block;margin-top:10px;max-height:70vh}
 #scene{display:flex;gap:3px;margin-top:6px}
 #scene button{min-width:0;padding:0;font-size:20px;border-radius:4px;min-height:50px;border-width:1px;overflow:hidden}
 .voto{background:#f5f5f5;border-radius:14px;padding:18px;margin:18px 0}
@@ -49,16 +49,12 @@ textarea{min-height:110px}
 </header>
 <main>
   <div id="elenco"></div>
-  <h2 id="titolo"></h2><p class="riga"><button class="rosso" onclick="document.getElementById('shots').scrollIntoView({behavior:'smooth'})">↓ Testi, dialoghi, inquadrature e note shot per shot</button><span style="font-size:15px;color:#666">Versione 18/12 09:20 · se non vedi questo bottone ricarica la pagina</span></p><p id="logline"></p>
+  <h2 id="titolo"></h2><p class="riga"><button class="rosso" onclick="document.getElementById('shots').scrollIntoView({behavior:'smooth'})">↓ Testi, dialoghi, inquadrature e note shot per shot</button><span style="font-size:15px;color:#666">Versione 18/12 09:45 · se non vedi questo bottone ricarica la pagina</span></p><p id="logline"></p>
   <div class="due">
-  <div><h3>Animatic al tratto</h3>
+  <div><h3>Animatic e montaggi</h3>
   <video id="video" controls preload="metadata" playsinline></video>
   <div id="scene"></div>
   <p class="riga" id="versioni"></p></div>
-  <div id="ph" hidden><h3>Phosphene (AI) · scena per scena</h3>
-  <video id="vph" controls preload="none" playsinline></video>
-  <div id="phs"></div><p id="phnota" style="font-size:16px;color:#555"></p>
-  <p class="riga" id="phfin"></p></div>
   </div>
   <h3 style="font-size:24px">Testi, dialoghi e voci · shot per shot</h3>
   <p style="font-size:16px;color:#555">Le voci nelle clip Phosphene sono sintetiche e provvisorie. Le note sotto ogni shot si salvano nel browser e partono con «Esporta le mie valutazioni».</p>
@@ -108,22 +104,16 @@ IDEE.forEach((x,i)=>{const b=el('button',numero(x),()=>mostra(i));b.title=x.tito
 function mostra(i){qui=(i+IDEE.length)%IDEE.length;const x=IDEE[qui],v=$('video');
   $('titolo').textContent=x.titolo;$('logline').textContent=x.logline+(x.spunto?' (Solo testo: idea ancora da sviluppare.)':'');
   v.pause();v.hidden=!x.video;if(x.video){v.poster=x.poster;v.src=x.video}else v.removeAttribute('src');
-  $('versioni').replaceChildren(...(x.versioni||[]).map(([t,s],k)=>{const b=el('button',t,()=>{v.src=s;[...$('versioni').children].forEach(c=>c.classList.toggle('on',c===b));v.play()});if(!k)b.className='on';return b}));
-  $('scene').replaceChildren(...x.scene.map(([n,da,a])=>{const b=el('button',n?String(n):'Fine',()=>{v.currentTime=da+0.02;if(n&&x.phosphene){const f=(x.phosphene.find(a=>a[0]===n)||[])[1];if(f){$('vph').src=f;$('vph').play()}}});b.style.flex=(a-da)+' 1 0';b.title='Vai alla '+(n?'scena '+n:'schermata finale');return b}));
+  $('versioni').replaceChildren(...([['Animatic al tratto',x.video],...(x.phFinali||[]).map(a=>[a[0],a[1]]),...(x.versioni||[])]).map(([t,s],k)=>{const b=el('button',t,()=>{v.src=s;[...$('versioni').children].forEach(c=>c.classList.toggle('on',c===b));v.play()});if(!k)b.className='on';return b}));
+  $('scene').replaceChildren(...x.scene.map(([n,da,a])=>{const b=el('button',n?String(n):'Fine',()=>{v.currentTime=da+0.02});b.style.flex=(a-da)+' 1 0';b.title='Vai alla '+(n?'scena '+n:'schermata finale');return b}));
   $('galleria').replaceChildren(...x.immagini.map((s,k)=>{const a=el('a');a.href=s;a.target='_blank';const im=el('img');im.src=s;im.loading='lazy';im.alt='Vignetta '+(k+1);a.append(im);return a}));
-  mostraPh(x);$('shots').replaceChildren(...(x.shot||[]).map(q=>{const c=el('div');c.className='shot';
-    const h=el('h4','Shot '+q.n+' · '+q.da+'–'+q.a+' s');h.style.cursor='pointer';h.onclick=()=>{v.currentTime=q.da+0.02;const f=((x.phosphene||[]).find(a=>a[0]===q.n)||[])[1];if(f){$('vph').src=f;$('vph').play()}};c.append(h);const im0=q.img;if(im0){const im=el('img');im.src=im0;im.loading='lazy';im.alt='Frame '+q.n;im.style.cssText='width:100%;max-width:520px;display:block;border:1px solid #ccc;margin:6px 0;cursor:pointer';im.onclick=h.onclick;c.append(im)}
+  $('shots').replaceChildren(...(x.shot||[]).map(q=>{const c=el('div');c.className='shot';
+    const h=el('h4','Shot '+q.n+' · '+q.da+'–'+q.a+' s');h.style.cursor='pointer';h.onclick=()=>{v.currentTime=q.da+0.02;scrollTo({top:0,behavior:'smooth'})};c.append(h);const clip=((x.phosphene||[]).find(a=>a[0]===q.n)||[])[1];if(clip||q.img){if(clip){const pv=document.createElement('video');pv.controls=true;pv.preload='none';pv.playsInline=true;pv.src=clip;if(q.img)pv.poster=q.img;pv.style.cssText='max-width:640px;margin:6px 0';c.append(pv)}else{const im=el('img');im.src=q.img;im.loading='lazy';im.alt='Frame '+q.n;im.style.cssText='width:100%;max-width:520px;display:block;border:1px solid #ccc;margin:6px 0';c.append(im);c.append(Object.assign(el('div'),{className:'t',textContent:'Clip Phosphene di questo shot non ancora pronta: sopra il fotogramma dell\'animatic.'}))}}
     for(const [l,t] of [['Inquadratura',q.tipo],['Movimento di macchina',q.cam]]){const r=el('div');r.className='t';r.style.fontSize='20px';r.append(el('b',l+': '));r.append(document.createTextNode(t));c.append(r)}
     (q.f.length?q.f:[['','','(nessun testo)']]).forEach(([chi,tp,tx])=>{const r=el('div');r.className='f';if(chi){r.append(el('b',chi+(tp&&tp!=='parlato'?' ('+tp+')':'')+': '))}r.append(document.createTextNode(tx));c.append(r)});
     const ta=el('textarea');ta.placeholder='Nota su questo shot (testo, voce, ritmo…)';ta.maxLength=500;ta.value=(((voti[x.id]||{}).note||{})[q.n])||'';
     ta.oninput=()=>{const v0=voti[x.id]||(voti[x.id]={});(v0.note||(v0.note={}))[q.n]=ta.value;salva();stato()};c.append(ta);return c}));
   $('commento').value=(voti[x.id]||{}).commento||'';stato();scrollTo(0,0)}
-function mostraPh(x){const p=$('vph');p.pause();p.removeAttribute('src');p.load();$('ph').hidden=!x.phosphene;if(!x.phosphene)return;
-  const sc=x.phosphene;
-  $('phs').replaceChildren(...sc.map(([n,f])=>{const b=el('button',String(n),()=>{if(!f)return;[...$('phs').children].forEach(c=>c.classList.toggle('on',c===b));p.src=f;p.play()});if(!f){b.className='no';b.title='Scena '+n+': clip non ancora pronto'}else b.title='Scena '+n;b.style.flex='1 1 0';return b}));
-  const m=sc.filter(a=>!a[1]).map(a=>a[0]);
-  $('phnota').textContent='Clip AI di prova (1024x576, audio nativo non verificato).'+(m.length?' Scena '+m.join(', ')+': clip non ancora pronto.':'');
-  $('phfin').replaceChildren(...(x.phFinali||[]).map(([t,f])=>el('button',t,()=>{p.src=f;p.play()})))}
 $('prima').onclick=()=>mostra(qui-1);$('dopo').onclick=()=>mostra(qui+1);
 
 $('esporta').onclick=()=>{
